@@ -1192,6 +1192,17 @@ input[type="button"]:disabled,
 	margin: 0 20px 0 0;
 }
 
+.image-meta {
+	background-image: url("../images/meta.svg");
+	display: inline-block;
+	background-repeat: no-repeat;
+	background-size: contain;
+	background-position: center;
+	height: 80px;
+	width: 80px;
+	margin: 0 20px 0 0;
+}
+
 .image-none {
 	display: inline-block;
 	background-repeat: no-repeat;
@@ -1220,4 +1231,162 @@ input[type="button"]:disabled,
 	vertical-align: middle;
 	width: 25%;
 	height: auto;
+}
+
+/* Outside of Research */
+
+.render-grid {
+	column-count: 4;
+	column-gap: 12px;
+	margin: 0 0 2em 0;
+}
+
+.render-grid a {
+	display: block;
+	margin: 0 0 12px 0;
+	break-inside: avoid;
+}
+
+.render-grid img,
+.made-pair img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+	transition: opacity 0.2s ease-in-out;
+}
+
+.render-grid a:hover img,
+.made-pair a:hover img {
+	opacity: 0.85;
+}
+
+.made-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 12px;
+}
+
+.made-pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.video-thumb {
+	display: block;
+	position: relative;
+}
+
+.video-thumb:after {
+	content: '\f144';
+	font-family: FontAwesome;
+	font-size: 3em;
+	line-height: 1;
+	color: #ffffff;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	text-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+	pointer-events: none;
+}
+
+.logo-tile {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 16 / 9;
+	border-radius: 6px;
+}
+
+.made-pair .logo-tile img {
+	width: 60%;
+	border-radius: 0;
+}
+
+.made-caption {
+	color: #a3a5a7;
+	font-size: 0.8em;
+	line-height: 1.5em;
+	margin: 0.5em 0 1.5em 0;
+}
+
+@media screen and (max-width: 736px) {
+	.render-grid {
+		column-count: 2;
+	}
+
+	.made-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Reading */
+
+.book-list {
+	display: grid;
+	/* Two columns when each can be at least 380px wide, otherwise one */
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(380px, 50% - 1.5em)), 1fr));
+	gap: 2em 3em;
+	list-style: none;
+	margin: 0 0 3em 0;
+	padding: 0;
+}
+
+.book-list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 1.25em;
+	padding: 0;
+}
+
+.book-cover {
+	flex: 0 0 90px;
+}
+
+.book-cover img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 3px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+	transition: opacity 0.2s ease-in-out;
+}
+
+.book-cover:hover img {
+	opacity: 0.85;
+}
+
+.book-list p {
+	margin: 0;
+}
+
+.book-list .book-title {
+	color: #ffffff;
+	font-weight: 500;
+	line-height: 1.4em;
+}
+
+.book-title a {
+	color: inherit;
+	text-decoration-color: rgba(255, 255, 255, 0.35);
+	text-underline-offset: 0.2em;
+}
+
+.book-list .book-author {
+	color: #a3a5a7;
+	font-size: 0.9em;
+	margin: 0.25em 0 0.5em 0;
+}
+
+.book-note {
+	font-size: 0.9em;
+	line-height: 1.65em;
+}
+
+@media screen and (max-width: 480px) {
+	.book-cover {
+		flex-basis: 70px;
+	}
 }
